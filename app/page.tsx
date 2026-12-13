@@ -282,55 +282,7 @@ if (journeyError) {
           <section className="rounded-xl border border-slate-200 bg-white p-6">
             <h2 className="text-lg font-semibold">Customer database</h2>
             <p className="mt-1 text-sm text-slate-500">Live database records · 772 unified customer profiles</p>
-            <div className="mt-6 overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b text-xs uppercase text-slate-400">
-              
-  <tr>
-    <th className="pb-3">Customer</th>
-    <th className="pb-3">Email</th>
-    <th className="pb-3">Lifecycle</th>
-    <th className="pb-3">Shop value</th>
-  </tr>
-</thead>
-
-<tbody>
-  {loading ? (
-    <tr>
-      <td colSpan={4} className="py-6 text-center">
-        Loading contacts...
-      </td>
-    </tr>
-  ) : contacts.map((person) => (
-    <tr
-  key={person.contact_id}
-  onClick={() => setSelectedContact(person)}
-  className="border-b border-slate-100 cursor-pointer hover:bg-emerald-50 transition-colors"
->
-      <td className="py-4 font-medium">
-        {person.first_name} {person.last_name}
-      </td>
-      <td className="py-4 text-slate-500">
-        {person.email || "No email"}
-      </td>
-      <td className="py-4">
-        <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs text-emerald-700">
-          {person.lifecycle_state || "Unknown"}
-        </span>
-      </td>
-      <td className="py-4 font-medium">
-        {Number(person.monetary_value || 0).toLocaleString("es-ES", {
-          style: "currency",
-          currency: "EUR"
-        })}
-      </td>
-    </tr>
-  ))}
-</tbody>
-
-              </table>
-            </div>
-            {selectedContact && (
+          {selectedContact && (
   <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
     <div className="flex items-center justify-between">
       <div>
@@ -414,7 +366,59 @@ if (journeyError) {
   )}
 </div>
   </div>
-)}
+)}  
+            <div className="mt-6 overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b text-xs uppercase text-slate-400">
+              
+  <tr>
+    <th className="pb-3">Customer</th>
+    <th className="pb-3">Email</th>
+    <th className="pb-3">Lifecycle</th>
+    <th className="pb-3">Shop value</th>
+  </tr>
+</thead>
+
+<tbody>
+  {loading ? (
+    <tr>
+      <td colSpan={4} className="py-6 text-center">
+        Loading contacts...
+      </td>
+    </tr>
+  ) : contacts.map((person) => (
+    <tr
+  key={person.contact_id}
+ onClick={() => {
+  console.log("Cliente seleccionado:", person);
+  setSelectedContact(person);
+}}
+  className="border-b border-slate-100 cursor-pointer hover:bg-emerald-50 transition-colors"
+>
+      <td className="py-4 font-medium">
+        {person.first_name} {person.last_name}
+      </td>
+      <td className="py-4 text-slate-500">
+        {person.email || "No email"}
+      </td>
+      <td className="py-4">
+        <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs text-emerald-700">
+          {person.lifecycle_state || "Unknown"}
+        </span>
+      </td>
+      <td className="py-4 font-medium">
+        {Number(person.monetary_value || 0).toLocaleString("es-ES", {
+          style: "currency",
+          currency: "EUR"
+        })}
+      </td>
+    </tr>
+  ))}
+</tbody>
+
+              </table>
+            </div>
+           
           </section>
         )}
 
